@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+from gpiozero import DigitalOutputDevice
+from time import sleep
+
+# Pin setup
+step_pin = DigitalOutputDevice(17)
+dir_pin = DigitalOutputDevice(27)
+enable_pin = DigitalOutputDevice(22, active_high=False, initial_value=False)
+
+STEPS_PER_MM = 100       # TR8x8 lead screw, 1/4 microstep
+STEP_DELAY = 0.0015      # Delay between steps
+
+def enable_driver():
+    enable_pin.on()
+    sleep(0.02)
+
+def disable_driver():
+    enable_pin.off()
+    sleep(0.02)
+
+def move_mm(distance_mm, step_delay=STEP_DELAY):
+    steps = int(abs(distance_mm) * STEPS_PER_MM)
+    dir_pin.value = 1 if distance_mm >= 0 else 0
+
+    enable_driver()
+
+    for _ in range(steps):
+        step_pin.on()
+        sleep(step_delay)
+        step_pin.off()
+        sleep(step_delay)
+
+    disable_driver()
+
+if __name__ == "__main__":
+    try:
+        print("Normal = 0.0016, faster = 0.0008")
+        print("Move +250mm (faster speed)")
+        # move_mm(-250, step_delay=0.0016)
+
+        print("Wait...")
+        sleep(2)
+
+        print("Move -250mm (fastest speed)")
+        move_mm(250, step_delay=0.0004)
+
+        print("Done")
+    except KeyboardInterrupt:
+        disable_driver()

@@ -1,0 +1,15 @@
+Raspberry Pi Diagnostics - version 0.20
+Tue Oct 14 13:10:51 2025
+
+Test : SD Card Speed Test
+Run 1
+prepare-file;0;0;35656;69
+seq-write;0;0;36540;8
+seq-read;92401;22;0;0
+rand-4k-write;0;0;4111;1027
+rand-4k-read;9485;2371;0;0
+Sequential write speed 36540 KB/sec (target 10000) - PASS
+Random write speed 1027 IOPS (target 500) - PASS
+Random read speed 2371 IOPS (target 1500) - PASS
+Test PASS
+

@@ -1,0 +1,26 @@
+# Home directory repo — whitelist approach
+# Ignore everything, then selectively un-ignore code files
+
+# Ignore all by default
+*
+
+# Allow gitignore itself
+!.gitignore
+
+# Allow Desktop/Programming (all code, libs, assets)
+!Desktop/
+!Desktop/Programming/
+!Desktop/Programming/**
+
+# Allow useful scripts and files from Downloads
+!Downloads/
+!Downloads/*.py
+!Downloads/requirements.txt
+
+# Allow project files at root
+!rpdiags.txt
+
+# Re-ignore compiled/cache files everywhere
+__pycache__/
+*.pyc
+*.pyo
